@@ -18,19 +18,19 @@ Construir um laboratório local para compreender riscos de autenticação fraca,
 
 As máquinas foram configuradas no VirtualBox com o mesmo adaptador Host-only. Essa modalidade permite comunicação com o hospedeiro e entre as VMs, sem acesso externo por esse adaptador. A rede utilizada foi 192.168.56.0/24.
 
-![Kali configurado](images/01-kali-configurado.webp)
+![Kali configurado](01-kali-configurado.webp)
 
-![Rede do Kali](images/02-rede-kali.webp)
+![Rede do Kali](02-rede-kali.webp)
 
-![Rede do Metasploitable](images/04-rede-metasploitable.webp)
+![Rede do Metasploitable](04-rede-metasploitable.webp)
 
 ## 2. Conectividade
 
 O endereço do Metasploitable foi identificado com `ifconfig` e o do Kali com `ip a`. O comando `ping -c 4 192.168.56.102` retornou quatro respostas, nenhuma perda de pacote e latência média de 1,382 ms.
 
-![IP do Metasploitable](images/05-ip-metasploitable.png)
+![IP do Metasploitable](05-ip-metasploitable.png)
 
-![Teste de conectividade](images/06-conectividade.webp)
+![Teste de conectividade](06-conectividade.webp)
 
 ## 3. Identificação dos serviços
 
@@ -45,7 +45,7 @@ Foi realizada uma varredura de serviços com Nmap no endereço da VM de treiname
 
 O aviso de resolução DNS não impediu a identificação dos serviços. Uma porta aberta, por si só, não comprova uma vulnerabilidade explorável.
 
-![Varredura e confirmação do Medusa](images/07-nmap-medusa.webp)
+![Varredura e confirmação do Medusa](07-nmap-medusa.webp)
 
 ## 4. Cenário FTP — auditoria automatizada
 
@@ -60,17 +60,17 @@ Foi criada uma lista pequena de quatro senhas de laboratório e usada a ferramen
 
 A credencial padrão aceita ilustra o risco de senhas previsíveis. O teste não comprova ausência de todos os mecanismos de bloqueio ou limitação de tentativas.
 
-![Resultado da auditoria FTP](images/09-auditoria-ftp.webp)
+![Resultado da auditoria FTP](09-auditoria-ftp.webp)
 
 ## 5. Cenário web — DVWA
 
 O DVWA v1.0.7 foi acessado pelo navegador do Kali. No módulo Brute Force, com nível de segurança High e PHPIDS desabilitado, foram realizadas duas tentativas manuais: uma incorreta e outra com a credencial padrão de treinamento. A primeira foi recusada e a segunda permitiu acesso à área protegida. Também foi observado o uso de HTTP sem TLS e a indicação de credenciais padrão na página inicial de login.
 
-![Página de login](images/10-dvwa-login.webp)
+![Página de login](10-dvwa-login.webp)
 
-![Autenticação negada](images/13-dvwa-falha.webp)
+![Autenticação negada](13-dvwa-falha.webp)
 
-![Autenticação aceita](images/14-dvwa-sucesso.webp)
+![Autenticação aceita](14-dvwa-sucesso.webp)
 
 A automação de tentativas no formulário web não foi executada. O teste manual não permite concluir que inexista limitação de tentativas ou outras proteções no nível High.
 
@@ -78,7 +78,7 @@ A automação de tentativas no formulário web não foi executada. O teste manua
 
 Foi confirmada a presença do cliente `smbclient`. A consulta anônima `smbclient -L //192.168.56.102 -N` retornou `Anonymous login successful` e listou os compartilhamentos print$, tmp, opt, IPC$ e ADMIN$. O servidor foi identificado como Samba 3.0.20-Debian, no grupo WORKGROUP. A ferramenta também informou reconexão com SMB1 para listar o grupo de trabalho.
 
-![Consulta SMB](images/16-smb-compartilhamentos.webp)
+![Consulta SMB](16-smb-compartilhamentos.webp)
 
 A listagem anônima evidencia exposição de nomes e informações dos compartilhamentos, mas não comprova acesso de leitura ou escrita aos arquivos. Não foi realizado password spraying nem enumeração de contas de usuário; esses conceitos foram abordados teoricamente.
 
@@ -100,8 +100,8 @@ Essas medidas são recomendações; não foram implementadas nem retestadas nest
 
 O projeto permitiu praticar a configuração de máquinas virtuais, verificar conectividade, identificar serviços, observar uma auditoria de autenticação automatizada e comparar respostas de login web. A consulta SMB evidenciou a importância de restringir informações disponibilizadas sem autenticação. A experiência também reforçou a necessidade de delimitar o escopo dos testes, registrar falhas de execução e não confundir evidências observadas com riscos apenas hipotéticos.
 
-- [Registro de evidências](docs/evidencias.md)
-- [Conceitos e prevenção](docs/conceitos-e-prevencao.md)
+- [Registro de evidências](evidencias.md)
+- [Conceitos e prevenção](conceitos-e-prevencao.md)
 
 ## Referências
 
